@@ -1,0 +1,160 @@
+<?php
+require_once('../template/main_template.php');
+require_once('../persistence/controller.php');
+
+
+?>
+ <link rel="stylesheet" type="text/css" href="../css/style.css">
+ <link rel="stylesheet" type="text/css" href="../css/index.css">
+ <meta http-equiv="refresh" content="30"/>
+ <div class="filtro">
+ 	<div class="filtro_opt"></div>
+ 	<div class="filtro_button"></div>
+ </div>
+ <div class="container">
+		<div class="header">
+			<div class="H0">codigo</div>
+			<div class="H1">Cliente/Rota</div>
+            <!-- <div class="H9">Regiao</div> -->
+			<div class="autor">Autor</div>
+			<div class="H2">Defeito Reclamado</div>
+			<div class="H3">Status</div>
+			<div class="H4">Abertura</div>
+			<div class="H8">Atualizado</div>
+			<div class="H5">Prioridade</div>
+			<div class="H6">Atribuido</div>
+			<div class="H7">Editar</div>
+		</div>
+		
+	<div>
+		<?php foreach ($var_select_all as $row) {?>
+			<div class="id_apelido">Chamado Aberto - <?php echo "N° " .$row['id'];?></div>
+				
+			<div class="id">
+				<?php echo '<div class="label">ID:</div>'." ".$row['id'];?>
+				<!-- <?php echo '<div class="label">Atend:</div>'." ".$row['descricao'];?> -->
+			</div>
+			
+			<div class="loja">
+				<a href="../mapas/loja.php?loja=<?php echo $row['loja']?>" target="_blank"><?php echo '<div class="label">cliente :  </div>'."  ".$row['loja'];?>
+				</a>
+			</div>
+            <!-- <div class="regiao">
+				<?php echo '<div class="label">Regiao:  </div>'." ".$row['regiao']?>
+			</div> -->
+			<div class="criador">
+				 <?php echo $row['criado'];
+				?>
+			</div>
+			<div class="solicitante">
+				<?php echo '<div class="label1">Solicitante:</div>'.strtoupper($row['solicitante']);?><br>
+			</div>
+						
+			<div class="defeito_reclamado" >
+				<?php echo '<div class="label1">Solicitação do loja:</div>'." ".strtolower($row['reclamado']);?><br>	
+			</div>
+			
+			<div class="status">
+				<?php echo '<div class="label">Status: </div>'." ".$row['descr'];?>
+			</div>
+			
+			<div class="abertura">
+				<?php echo '<div class="label">Chamado Aberto: </div>'." ".date('d/m/Y H:i', strtotime($row['data_abertura_chamado']));?>
+			</div>
+			
+			<div class="abertura">
+				<?php 
+					if(($row['ultima_atualizacao']) == '0000-00-00 00:00:00'){
+						echo '<div class="label">Ultima Atualizado: </div>'." ".'00/00/0000 00:00';
+					}
+					else{
+						echo '<div class="label">Ultima Atualizado: </div>'." ".date('d/m/Y H:i', strtotime($row['ultima_atualizacao']));
+					}
+				?>
+			</div>
+			
+			<div class="prioridade <?php echo $row['prioridade'];?>">
+				<?php echo '<div class="label">Prioridade: </div>'." ".Ucfirst($row['prioridade'])."<br>";
+						echo "<style>";
+						echo   ".prioridade.alta ";
+						echo   ".prioridade.normal";
+						echo   ".prioridade.media";
+						echo "</style>";
+				?>
+			</div>
+			
+			<div class= "atribuido">
+				<a href="../public/meus_chamados.php?id_tec=<?php echo $row['id_tecnico']?>">
+					<?php echo '<div class="label">Atribuido para: </div>'." ". $row['nome']."<br>";?>
+				</a>
+			</div>
+			 <div class= "edicao"> 
+				<!-- <div class="link1"> -->
+					<form action="../public/edit.php" method="GET">
+						<input type="hidden" name="id" value= '<?php echo $row['id'];?>'>
+						<input type="submit" class="button-link1" value="Editar" >
+					</form>
+				<!-- </div> -->
+				<!-- <div class="link1"> -->
+					<form action="../public/enc_cham.php" method="GET">
+						<input type="hidden" name="id" value= '<?php echo $row['id'];?>'>
+						<input type="hidden" name="mensagem" value="">
+						<input type="submit" class="button-link2" value="Concluir" >
+					</form>
+				<!-- </div> -->
+				<!-- </div> -->
+				<!--<ul class="line">
+			     <li  style="list-style-type: none;">
+			     	<hr class="line2"style="height:2px;width: 100%; border:none; color:#000; background-color:#000; margin-top: 0px; margin-bottom: 0px;"/>
+			     </li>
+				</ul>-->
+			</div>
+		<?php }?>
+
+    <div class="notificacao">		
+	<?php 
+		// faz a leitura após adicionar ultimo registro
+		require_once("..//play_som/alerta.php");
+		
+	   
+		// faz a leitura após adicionar ultimo registro 
+
+	    if(isset($_SESSION['id-atual'])):
+	    		 $_SESSION['anterior'];
+	    	  	 $_SESSION['id-atual'];
+
+	    	if($_SESSION['anterior'] < $_SESSION['id-atual']):
+	    		for($contador = 1;$contador < 3; $contador ++){
+		    		echo '<audio controls autoplay  hidden="true">';
+		 			echo '<source src="..//notificacao/7.mp3" type="audio/mpeg" >';
+		 			echo 'Your browser does not support the audio element.';
+					echo '</audio>';
+		    		$_SESSION['anterior'] = $_SESSION['id-atual']."</BR>";
+		    		//unset($_SESSION['id-atual']);
+					//echo "O contador agora e: " . $contador . "<BR>";
+				    //echo "Tocando o som!!!" . "<BR>";
+				     // echo "<div style='background-color: green;color:white;padding: 1px 5px;'> Tocando o som!!!</di>";
+				}else:
+					echo '<audio controls autoplay  hidden="true">';
+				    echo ' <source src="..//sons/Iphone_Classical.mp4" type="audio/mpeg" >';
+				    echo '  Your browser does not support the audio element.';
+				    echo '</audio>';
+					
+					 $_SESSION['anterior'] = $_SESSION['id-atual'] ;
+					 $_SESSION['anterior']. "<BR>";
+					  // echo '<div style="background-color: red;color:white;padding: 1px 5px;"> Acabou o som!!! </di>';
+			endif;
+	    endif;
+	?>
+</div>
+	</div>
+
+	<style>
+	.imagem{
+        display:block;
+        margin-left:-90px;
+    }   
+</style>
+
+<script src="../js/app.js"></script>
+<script src="../js/busca.js"></script>

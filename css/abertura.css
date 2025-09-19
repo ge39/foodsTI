@@ -1,0 +1,196 @@
+
+	.select{
+		/*width: 100%;*/
+	}
+	.titulo{
+		display: inline-block;
+        direction: column;
+		margin:50px  0.75%;
+		width: 98%;
+		height: 40px;
+		padding: 10px 0;
+		text-align: center;
+		font-family: Poppins;
+		font-weight: bold;
+		font-size: 100%;
+		color: snow;
+		background-color: #2E8B57;
+		letter-spacing: 10px;
+	}
+	.container
+	{
+		display: inline-block;
+		font-weight: bolder;
+		width:98%;
+		margin: 10px;
+		border: solid 1px;
+		padding: 10px;
+		border: solid 1px lightgray;
+	}
+	.datachamado{
+		width: 120px;
+	}
+	.button{
+		padding:5px 15px;
+		background: #006400;
+		color: #FFF;
+		border-radius: 10px;
+	}
+	.botao_fechar{
+		display: inline-block;
+		width:99%;
+		background-color:snow;
+		border: solid 1px lightgray; 
+		padding: 10px;
+		margin:  3px 4px;
+		height: 50px;
+		padding: 10px;
+		text-align: right;
+	}
+	.data{
+		display: inline-block;
+		width:16%;
+		background-color:snow;
+		border: solid 1px lightgray; 
+		padding: 10px;
+		margin:  3px 4px;
+		height:0 auto;
+	}
+	.loja{
+		display: inline-block;
+		width:15%;
+		background-color:snow;
+		border: solid 1px lightgray; 
+		padding: 10px;
+		margin:  3px 4px;
+		height:0 auto;
+	}
+	.tecnico{
+		display: inline-block;
+		width:20.7%;
+		background-color: snow;
+		border: solid 1px lightgray;
+		padding: 10px;
+		margin: 3px 4px;
+		height:0 auto;
+	}
+	.solicitante{
+		display: inline-block;
+		width: 28.3%;
+		background-color:snow;
+		border: solid 1px lightgray; 
+		padding: 10px;
+		margin:3px 4px;
+		height:0 auto;
+		
+	}
+	.prioridade{
+		display: inline-block;
+		width: 15%;
+		background-color:snow;
+		border: solid 1px lightgray;
+		padding: 10px;
+		margin: 3px 4px;
+		height:0 auto;
+	}
+	
+	.solicitacao{
+		display: inline-block;
+		width: 99%;
+		background-color:snow;
+		border: solid 1px lightgray; 
+		padding: 10px;
+		margin:3px 4px;
+		height:0 auto;
+	}
+	.estoque{
+		display: inline-block;
+		width: 97%;
+		background-color:snow;
+		border: solid 1px lightgray;
+		padding: 10px;
+		margin:3px 4px;
+		height:0 auto;
+	}
+	.chamado{
+		display: inline-block;
+		width: 97%;
+		background-color: snow;
+		border: solid 1px lightgray;
+		padding: 10px;
+		margin:3px 4px;
+		height:0 auto;
+	}
+	.input{
+		width: 100%;
+	}
+	
+@media screen and (max-width: 1249px){
+	.titulo{
+	  font-family: Helvetica;
+	  font-size: 100%;
+	  letter-spacing: 0.5px;
+
+	}
+	.container{
+		display: inline-block;
+		margin:0 10px;
+		border: solid 0;
+		width: 98%;
+	}
+	.loja{
+		display: inline-block;
+		width:100%;
+		/*background-color:#A9F5A9; */
+		margin-left: -5px;
+		height:0 auto;
+
+	}
+	.tecnico{
+		display: inline-block;
+		width: 100%;
+		margin-left: -5px;
+	}
+	.solicitante{
+		display: inline-block;
+		width: 100%;
+		margin-left: -5px;
+	}
+	.data{
+		width: 100%;
+		margin-left: -5px;
+	}
+	.prioridade{
+		display: inline-block;
+		width: 100%;
+		margin-left: -5px;
+		
+	}
+	.select{
+		width: 100%;
+	}
+	.solicitacao{
+		display: inline-block;
+		width: 100%;
+		margin-left: -5px;
+		
+	}
+	.estoque{
+		display: inline-block;
+		width: 100%;
+		margin-left: -5px;
+		
+	}
+	.chamado{
+		display: inline-block;
+		width: 100%;
+		margin-left: -5px;
+		padding: 10px;
+
+	}
+	.botao_fechar{
+		display: inline-block;
+		width:100%;
+		margin-left: -5px;
+	}
+	

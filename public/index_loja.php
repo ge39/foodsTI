@@ -1,0 +1,133 @@
+<?php
+	
+require_once('../template/loja_main_template.php');
+require_once('../persistence/controller_loja.php');
+
+?>
+ <link rel="stylesheet" type="text/css" href="../css/style.css">
+ <link rel="stylesheet" type="text/css" href="../css/index_loja.css">
+ <meta http-equiv="refresh" content="30"/>
+<div style="background-color: red; text-align: center;font-family: helvetia,tahoma,Poppins;color: white;font-size: 14px;letter-spacing: 5px; width: 99%;margin: 0 6px;">
+	<?php 
+		if(!empty($_GET['mensagem'])){
+			echo $_GET['mensagem'];
+
+		}
+
+	;?>
+</div>
+ <div class="filtro">
+ 	<div class="filtro_opt"></div>
+ 	<div class="filtro_button"></div>
+ </div>
+ <div class="container">
+		<div class="header">
+			<div class="H0">ID - AT</div>
+			<div class="H1">Cliente</div>
+            <div class="H9">Regiao</div>
+			<div class="autor">Autor</div>
+			<div class="H2">Solicitação</div>
+			<div class="H3">Status</div>
+			<div class="H4">Abertura</div>
+			<div class="H8">Atualizado</div>
+			<div class="H5">Prioridade</div>
+			<div class="H6">Atribuido</div>
+			<div class="H7">Editar</div>
+		</div>
+		
+	<div>
+		<?php foreach ($var_select_all as $row) {?>
+			<div class="id_apelido">Chamado Aberto - <?php echo "N° " .$row['id'];?></div>
+				
+			<div class="id">
+				<?php echo '<div class="label">ID:</div>'." ".$row['id'];?>
+				<!-- <?php echo '<div class="label">Atend:</div>'." ".$row['descricao'];?> -->
+			</div>
+			
+			<div class="loja">
+				<?php echo '<div class="label">loja:  </div>'." ".$row['loja'];?>
+				
+			</div>
+            <div class="regiao">
+				<?php echo '<div class="label">Regiao:  </div>'." ".$row['regiao']?>
+			</div>
+			<div class="criador">
+				 <?php echo $row['criado'];
+				?>
+			</div>
+			<div class="solicitante">
+				<?php echo '<div class="label1">Solicitante:</div>'.strtoupper($row['solicitante']);?><br>
+			</div>
+						
+			<div class="defeito_reclamado" >
+				<?php echo '<div class="label1">Solicitação do loja:</div>'." ".strtolower($row['reclamado']);?><br>	
+			</div>
+			
+			<div class="status">
+				<?php echo '<div class="label">Status: </div>'." ".$row['descr'];?>
+			</div>
+			
+			<div class="abertura">
+				<?php echo '<div class="label">Chamado Aberto: </div>'." ".date('d/m/Y H:i', strtotime($row['data_abertura_chamado']));?>
+			</div>
+			
+			<div class="abertura">
+				<?php 
+					if(($row['ultima_atualizacao']) == '0000-00-00 00:00:00'){
+						echo '<div class="label">Ultima Atualizado: </div>'." ".'00/00/0000 00:00';
+					}
+					else{
+						echo '<div class="label">Ultima Atualizado: </div>'." ".date('d/m/Y H:i', strtotime($row['ultima_atualizacao']));
+					}
+				?>
+			</div>
+			
+			<div class="prioridade <?php echo $row['prioridade'];?>">
+				<?php echo '<div class="label">Prioridade: </div>'." ".Ucfirst($row['prioridade'])."<br>";
+						echo "<style>";
+						echo   ".prioridade.alta ";
+						echo   ".prioridade.normal";
+						echo   ".prioridade.media";
+						echo "</style>";
+				?>
+			</div>
+			
+			<div class= "atribuido">
+				<a href="../public/meus_chamados.php?id_tec=<?php echo $row['id_tecnico']?>">
+					<?php echo '<div class="label">Atribuido para: </div>'." ". $row['nome']."<br>";?>
+				</a>
+			</div>
+			 <div class= "edicao"> 
+				<!-- <div class="link1"> -->
+					<form action="../public/edit_loja.php" method="GET">
+						<input type="hidden" name="id" value= '<?php echo $row['id'];?>'>
+						<input type="submit" class="button-link1" value="L E R" >
+					</form>
+				<!-- </div> -->
+				<!-- <div class="link1"> -->
+					<form action="../public/enc_cham_loja.php" method="GET">
+						<input type="hidden" name="id" value= '<?php echo $row['id'];?>'>
+						<input type="hidden" name="mensagem" value="">
+						<input type="submit" class="button-link2" value="Encerrar" >
+					</form>
+				<!-- </div> -->
+				<!-- </div> -->
+				
+			</div>
+		<?php }?>
+		<div class="footer">
+			<p>Grupo ipanema Foods - Tecnologia da Informação e Comunicação</p>
+		</div>
+	</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/busca.js"></script>
+<style>
+	.footer{
+		margin: 3px 0 ;
+		text-align: center;
+		background-color: #485167;
+		color: snow;
+		padding: 7px 0;
+	}
+	</style>
