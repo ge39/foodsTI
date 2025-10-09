@@ -31,20 +31,24 @@ elseif(!empty($_GET['id'])){
 	// $_GET['id'];
 	$id = $_GET['id'];
 
-	$var_select = $pdo->prepare("select A.id_chamado,B.tipo_equipa,B.descricao_equipa,B.fabricante_equipa,B.observacao_equipa,I.id_tecnico,I.id,I.id_estoque,I.obs,	I.reclamado,I.solicitante,A.descricao_chamado,D.loja,D.id as id_loja,H.nome,M.descricao as solucao,I.pendencia,
-	I.data_abertura_chamado,I.avaliacao_tecnico,I.em_edicao,J.prioridade,J.id as id_priori, L.descricao,L.id_atendimento 
-	from  chamado_status A, equipamento_cliente B,loja D, tecnico H,ordem I,prioridade J, atendimento L,solucao M
-	
-	where  I.id = M.cod_id_ordem 
-		and I.atendimento = L.id_atendimento 
-		and A.id_chamado = I.id_status_chamado 
-		and D.id = I.id_loja and I.id_tecnico = H.id 
-		and I.id_prioridade = J.id	
-		and I.id = :id 
-		and I.atendimento = L.id_atendimento 
-		group by I.id
-	limit 1
-");
+	$var_select = $pdo->prepare("SELECT A.id_chamado, B.tipo_equipa,B.descricao_equipa, B.fabricante_equipa, B.observacao_equipa,
+		I.id_tecnico,I.id,I.id_estoque,I.obs,I.reclamado,I.solicitante,I.pendencia,I.data_abertura_chamado,I.avaliacao_tecnico,I.em_edicao,
+		A.descricao_chamado,
+		D.cliente,D.id AS id_cliente,
+		H.nome,M.descricao AS solucao,
+		J.prioridade,J.id AS id_priori,
+		L.descricao, L.id_atendimento
+
+		FROM ordem I
+		JOIN chamado_status A   ON A.id_chamado = I.id_status_chamado 
+		JOIN solucao M   ON I.id = M.cod_id_ordem
+		JOIN atendimento L ON I.atendimento = L.id_atendimento
+		JOIN Cliente D     ON D.id = I.id_cliente
+		JOIN tecnico H     ON I.id_tecnico = H.id
+		JOIN prioridade J  ON I.id_prioridade = J.id
+		JOIN equipamento_cliente B  ON B.cod_chamado = I.id  
+		WHERE I.id = :id
+	");
 	
 	$var_select->bindValue(":id", $id);
 	$var_select->execute();

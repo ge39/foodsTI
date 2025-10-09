@@ -26,8 +26,8 @@
 			</div>
 			<div class="loja">
 				<label>loja</label><br>
-				<input class="input" type="text" name="loja"  value ="<?php echo $row['loja'];?>" readonly>
-				<input class="input" type="hidden" name="id_loja"  value ="<?php echo $row['id_loja'];?>" readonly>
+				<input class="input" type="text" name="loja"  value ="<?php echo $row['cliente'];?>" readonly>
+				<input class="input" type="hidden" name="id_loja"  value ="<?php echo $row['id'];?>" readonly>
 			</div>
 			<div class="solicitante">
 				<label>Solicitante</label><br>
@@ -59,13 +59,13 @@
 			</div>
 			
 			<div class="div-imagem">
-				<div style="background-color: snow;heigth:20px;padding:2px 4px;">
+				<div style="background-color: snow;height:50px;padding:2px 4px;">
 				<label>Dados do Equipamento</label><br>
 				<input class="" type="text" name="" readonly value="<?php echo $row['tipo_equipa']; ?>">
 				<input class="" type="text" name="" readonly value="<?php echo $row['descricao_equipa']; ?>">
 				<input class="" style="width:250px;" type="text" name="" readonly value="<?php echo $row['fabricante_equipa']; ?>">
 				</div>
-				<label>Outras Descriçoes</label><br>
+				<label>Outras Informações</label><br>
 				<textarea id="meuTextarea" maxlength="600" oninput="contarCaracteres()" rows="12" cols="88" name="obs"><?php echo $row['observacao_equipa'];?></textarea>
 			</div>
 			<div class="atua-tecnico">
@@ -87,7 +87,7 @@
 				<input class="input" type="hidden" readonly name="data_fechamento" value="<?php echo $date;?>">
 			<!-- </div> -->
 			<div class="equipamento">
-				<label>Equipamento Associado a Chamado</label></br>
+				<label>Equipamento Associado ao Chamado</label></br>
 				
 				<select name="equipamento" >
 					<option></option>
@@ -135,7 +135,7 @@
 				</select>
 			</div>
 			<div class="botao_fechar">
-			<a href='print_servico.php?id=<?php echo $id;?> ' class="button" target= "_blank">Imprimir Relatório</a>
+			<a href='print_servico.php?id=<?php echo $id;?> ' class="button" target= "_self">Imprimir Relatório</a>
 				<input class = "button"type="submit" name=""  value="Encerrar Atendimento">	
 			</div>
 		<?php }?>

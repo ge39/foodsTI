@@ -82,9 +82,10 @@
         color:green;
         text-transform: lowercase;
         letter-spacing: 1px;
-        font-size: 14px;
+        font-size: 0.9em;
         list-style: none;
         margin-left: 0px;
+        margin-top: -35px;
         text-align: center;
         }
     .qrcode{

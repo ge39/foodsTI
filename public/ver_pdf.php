@@ -1,4 +1,6 @@
 <?php
+require_once('../template/main_template.php');
+
 if (!empty($_GET['file'])) {
     $file = basename($_GET['file']); // evita path traversal
     $path = __DIR__ . "/temp_pdfs/" . $file;

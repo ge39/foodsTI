@@ -29,7 +29,7 @@
 			<div class="loja">
 				<label>loja</label><br>
 				<select name="id_loja" required="" >
-					<option value = "<?php echo $row['id_loja'];?>"><?php echo $row['loja'];?></option>
+					<option value = "<?php echo $row['id'];?>"><?php echo $row['cliente'];?></option>
 				</select>
 			</div>
 			<div class="solicitante">
@@ -149,7 +149,7 @@
 			</div> 
 			<div class="botao_fechar">
 				<button class="button" style="background-color: #218838; width:105px;height:35px;" id="botaoDesabilitado" enabled type="submit">Salvar</button>
-				<a href='print_orcamento.php?id=<?php echo $id;?> ' class="button" target= "_blank">Imprimir Relatório</a>
+				<a href='print_orcamento.php?id=<?php echo $id;?> ' class="button" target= "_self">Imprimir Relatório</a>
 			</div>
 		<?php }?>
 		
@@ -688,7 +688,7 @@ function contarCaracteres() {
 		.div-imagem{
 			display: inline-block;
 			direction: column;
-			float:right; 
+			float: right;
 			width: 645px;
 			margin-right: 20px; 
 			padding: 5px;
