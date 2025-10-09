@@ -40,7 +40,7 @@ date_default_timezone_set('America/Sao_Paulo');
 		prioridade J, 
 		atendimento L, 
 		tecnico B 
-	where I.id_tecnico = B.id and A.id_chamado = I.id_status_chamado and D.id = I.id_loja  
+	where I.id_tecnico = B.id and A.id_chamado = I.id_status_chamado and D.id = I.id_cliente  
      and I.id_tecnico = H.id_usuario and I.id_prioridade = J.id and I.atendimento = L.id_atendimento and I.id_status_chamado <> '5' 
 	and  D.cod_id_usuario in ($user_loja) order by J.prioridade,I.atendimento, I.id desc");
 	$var_select_all->execute();
