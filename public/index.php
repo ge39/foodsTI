@@ -36,7 +36,7 @@ require_once('../persistence/controller.php');
 			</div>
 			
 			<div class="loja">
-				<a href="../mapas/loja.php?loja=<?php echo $row['loja']?>" target="_blank"><?php echo '<div class="label">cliente :  </div>'."  ".$row['loja'];?>
+				<a href="../mapas/loja.php?loja=<?php echo $row['cliente']?>" target="_blank"><?php echo '<div class="label">cliente :  </div>'."  ".$row['cliente'];?>
 				</a>
 			</div>
             <!-- <div class="regiao">
@@ -73,14 +73,9 @@ require_once('../persistence/controller.php');
 				?>
 			</div>
 			
-			<div class="prioridade <?php echo $row['prioridade'];?>">
-				<?php echo '<div class="label">Prioridade: </div>'." ".Ucfirst($row['prioridade'])."<br>";
-						echo "<style>";
-						echo   ".prioridade.alta ";
-						echo   ".prioridade.normal";
-						echo   ".prioridade.media";
-						echo "</style>";
-				?>
+			<div class="prioridade <?= htmlspecialchars(strtolower($row['prioridade']), ENT_QUOTES, 'UTF-8') ?>">
+				<div class="label">Prioridade:</div>
+				<?= htmlspecialchars(ucfirst($row['prioridade']), ENT_QUOTES, 'UTF-8') ?>
 			</div>
 			
 			<div class= "atribuido">
@@ -154,6 +149,7 @@ require_once('../persistence/controller.php');
         display:block;
         margin-left:-90px;
     }   
+	
 </style>
 
 <script src="../js/app.js"></script>

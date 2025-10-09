@@ -68,11 +68,11 @@ require_once('../persistence/controller.php');
 					</form>
 				</div>
 		</div>
-		<!--<ul class="line">
+		<ul class="line">
 		     <li style="list-style-type: none;">
 		     	<hr style="height:2px;width: 100%; border:none; color:#000; background-color:#000; margin-top: 0px; margin-bottom: 0px;"/>
 		     </li>
-		</ul>-->
+		</ul>
 	</div>
 <?php }?>
 </div>

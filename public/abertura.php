@@ -1,6 +1,6 @@
 <?php
 	require_once('../persistence/controller.php');
-	require_once('../template/chamado.php');
+	require_once('../template/main_template.php');
 	require_once('../persistence/max_id_oderm_Servico.php');
 ?>
 

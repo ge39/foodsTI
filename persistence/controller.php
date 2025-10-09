@@ -111,9 +111,9 @@ else{
 require_once('../conexao/conexao.php');
 	//seleciona todos os chamados, abertos 
 	$var_select_all = $pdo->prepare("select I.id,I.reclamado,I.solicitante,I.id_status_chamado,I.id_tecnico,I.ultima_atualizacao,I.criado,I.data_abertura_chamado,I.atendimento,L.descricao, 
-	A.descricao_chamado as descr,D.loja,D.regiao,H.nome,J.prioridade 
+	A.descricao_chamado as descr,D.cliente,D.regiao,H.nome,J.prioridade 
 		from chamado_status A, 
-	loja D,tecnico H, 
+	cliente D,tecnico H, 
 	ordem I,prioridade J,
 	atendimento L 
 

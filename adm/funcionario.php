@@ -1,11 +1,9 @@
 <?php
-	require_once('../template/adm_template.php');
+	require_once('../template/main_template.php');
 	require_once('../persistence/funcionario.php');
 	$cadastro = "Técnicos"
 ?>
-<!-- <link rel="stylesheet" type="text/css" href="../css/style.css"> -->
- <!-- <link rel="stylesheet" type="text/css" href="../css/loja.css">  copiado-->
-<!-- <link rel="stylesheet" type="text/css" href="../css/loja_modal.css"> -->
+
 <link rel="stylesheet" type="text/css" href="../css/funcionario.css">
 <script src="../js/app.js"></script>
 <script src="../js/busca.js"></script>
@@ -114,4 +112,4 @@
 		</div>
 		
 	</div>
-	<!-- fim modal -->
+<!-- fim modal -->

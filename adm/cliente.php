@@ -1,5 +1,5 @@
 <?php
-	require_once('../template/adm_template.php');
+	require_once('../template/main_template.php');
 	require_once('../persistence/cliente.php');
 	// $cadastro = $_GET['cad'];
 	 $cadastro = "Cliente";

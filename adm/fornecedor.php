@@ -1,6 +1,6 @@
 <?php
 	require_once('../persistence/controller.php');
-	require_once('../template/adm_template.php');
+	require_once('../template/main_template.php');
 	$cadastro = $_GET['cad'] 
 ?>
 <link rel="stylesheet" type="text/css" href="../css/style.css">

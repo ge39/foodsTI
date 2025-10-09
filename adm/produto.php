@@ -1,5 +1,5 @@
 <?php
-	require_once('../template/adm_template.php');
+	require_once('../template/main_template.php');
 	require_once('../persistence/produto.php');
 	$cadastro = "Produtos"
 ?>
