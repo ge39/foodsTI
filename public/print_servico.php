@@ -41,7 +41,7 @@ if (!empty($_GET['id'])) {
             JOIN prioridade J ON I.id_prioridade = J.id
             JOIN atendimento L ON I.atendimento = L.id_atendimento
             JOIN solucao M ON I.id = M.cod_id_ordem
-            JOIN cliente D ON D.id = I.id_loja
+            JOIN cliente D ON D.id = I.id_cliente
             LEFT JOIN equipamento_cliente B ON B.cod_chamado = I.id
         WHERE 
             I.id = :id

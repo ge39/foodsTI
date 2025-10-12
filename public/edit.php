@@ -28,8 +28,8 @@
 			</div>
 			<div class="loja">
 				<label>loja</label><br>
-				<select name="id_loja" required="" >
-					<option value = "<?php echo $row['id'];?>"><?php echo $row['cliente'];?></option>
+				<select name="id_cliente" required="" >
+					<option value = "<?php echo $row['id_cliente'];?>"><?php echo $row['cliente'];?></option>
 				</select>
 			</div>
 			<div class="solicitante">

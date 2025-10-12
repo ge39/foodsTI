@@ -21,8 +21,8 @@
 if(!empty($_GET['loja'])){
 		$apelido = $_GET['loja'];
 		
-		$rota_loja = $pdo->prepare("select id,nome,loja,regiao,telefone,cnpj,endereco,cep,regiao 
-				from loja where loja = :nick and status = 1");
+		$rota_loja = $pdo->prepare("select id,nome,cliente,telefone,cnpj,endereco 
+				from cliente where cliente = :nick and status = 1");
 		$rota_loja->bindValue(":nick",$apelido);
 		$rota_loja->execute();
 	}
@@ -118,7 +118,7 @@ require_once('../conexao/conexao.php');
 	atendimento L 
 
 		where A.id_chamado = I.id_status_chamado 
-	and D.id = I.id_loja and I.id_tecnico = H.id 
+	and D.id = I.id_cliente and I.id_tecnico = H.id 
 	and I.id_prioridade = J.id and I.atendimento = L.id_atendimento 
 	and I.id_status_chamado <> 1
 	and I.id_status_chamado <> 5

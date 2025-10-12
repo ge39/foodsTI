@@ -54,7 +54,7 @@ date_default_timezone_set('America/Sao_Paulo');
 
  	$var_select = $pdo->prepare("select A.id_chamado,I.id_tecnico,I.id,I.id_estoque,I.reclamado,I.solicitante,A.descricao_chamado,D.loja,D.id as id_loja,H.nome,M.descricao as solucao,I.pendencia,I.data_abertura_chamado,I.avaliacao_tecnico,J.prioridade,J.id as id_priori, L.descricao,L.id_atendimento from chamado_status A, loja D, tecnico H, ordem I,prioridade J, atendimento L, solucao M
  	where I.id = M.cod_id_ordem and I.atendimento = L.id_atendimento and A.id_chamado = I.id_status_chamado 
- 	and D.id = I.id_loja and I.id_tecnico = H.id and I.id_prioridade = J.id	and I.id = :id and I.atendimento = L.id_atendimento");
+ 	and D.id = I.id_cliente and I.id_tecnico = H.id and I.id_prioridade = J.id	and I.id = :id and I.atendimento = L.id_atendimento");
 	
  	$var_select->bindValue(":id", $id);
 }

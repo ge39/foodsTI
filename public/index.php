@@ -1,7 +1,7 @@
 <?php
 require_once('../template/main_template.php');
 require_once('../persistence/controller.php');
-
+echo "sessão: ".print_r($_SESSION, true);
 
 ?>
  <link rel="stylesheet" type="text/css" href="../css/style.css">
@@ -36,7 +36,7 @@ require_once('../persistence/controller.php');
 			</div>
 			
 			<div class="loja">
-				<a href="../mapas/loja.php?loja=<?php echo $row['cliente']?>" target="_blank"><?php echo '<div class="label">cliente :  </div>'."  ".$row['cliente'];?>
+				<a href="../mapas/loja.php?loja=<?php echo $row['cliente']?>" target="_self"><?php echo '<div class="label">cliente :  </div>'."  ".$row['cliente'];?>
 				</a>
 			</div>
             <!-- <div class="regiao">

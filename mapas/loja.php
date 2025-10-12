@@ -4,12 +4,12 @@ require_once('../template/main_template.php');
 
 
 //buscando a cidade
-  $loja  = $_GET['loja']; 
+  $cliente  = $_GET['loja']; 
   //$cidade = $_GET['cidade']; // cidade
   
   echo '<script>
     
-    var cliente = "<?php echo trim($loja);?>"
+    var cliente = "<?php echo trim($cliente);?>"
   </script>';
 
  try
@@ -52,11 +52,8 @@ catch (Exception $e)
 
          
           <?php foreach ($rota_loja as $rota) { ?>
-            <a href="https://waze.com/ul?q=search_terms
-                <?php echo trim($rota['endereco'].',');
-                      echo trim($rota['cep'].'-');
-                       ;?>
-                 "target="_blank">
+              <a href="https://waze.com/ul?q=search_terms
+                <?php echo $end = trim($rota['endereco']);?>"target="_blank">
                 <img class="img" src="../imagens/icons8-waze-96.png">
             </a> 
               
@@ -73,7 +70,7 @@ catch (Exception $e)
           <?php } ?> 
         </div>
     </div>
- <p class="texto"><?php echo "Cliente : ".$apelido = $rota['loja'].' - ';echo $end ." SP ";  echo $cep = trim($rota['cep'])?></p>
+ <p class="texto"><?php echo "Cliente : ".$apelido = $rota['cliente'].' - '; ?> <?php echo $end = trim($rota['endereco']);?></p>
  
 <script src="../js/app.js"></script>
 <script src="../js/busca.js"></script>
